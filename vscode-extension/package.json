@@ -1,0 +1,194 @@
+{
+  "name": "git-infra",
+  "displayName": "Git Infra: where the infra of each repo is",
+  "description": "Infra status of each repo (0 = not defined, 1 = defined): CI, environments, test command. With a guided interview and a registry shared with the CLI and the MCP server.",
+  "version": "0.2.0",
+  "publisher": "fabriziosalmi",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fabriziosalmi/git-infra.git",
+    "directory": "vscode-extension"
+  },
+  "homepage": "https://github.com/fabriziosalmi/git-infra#readme",
+  "bugs": {
+    "url": "https://github.com/fabriziosalmi/git-infra/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "The panel shows commands to copy and reads the folders of your repos."
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gitInfra",
+          "title": "Git Infra",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "gitInfra": [
+        {
+          "id": "gitInfra.current",
+          "name": "This repo"
+        },
+        {
+          "id": "gitInfra.all",
+          "name": "All repos"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "gitInfra.ask",
+        "title": "Git Infra: answer the questions about this repo",
+        "icon": "$(comment-discussion)"
+      },
+      {
+        "command": "gitInfra.scan",
+        "title": "Git Infra: scan the repos",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "gitInfra.refresh",
+        "title": "Git Infra: reload the registry",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "gitInfra.openRegistry",
+        "title": "Git Infra: open registry.yaml",
+        "icon": "$(json)"
+      },
+      {
+        "command": "gitInfra.clear",
+        "title": "Git Infra: take the repo back to status 0"
+      },
+      {
+        "command": "gitInfra.editField",
+        "title": "Git Infra: edit a field"
+      },
+      {
+        "command": "gitInfra.copyPrompt",
+        "title": "Git Infra: copy the infra summary"
+      },
+      {
+        "command": "gitInfra.addEnv",
+        "title": "Git Infra: add an environment",
+        "icon": "$(add)"
+      },
+      {
+        "command": "gitInfra.copyTest",
+        "title": "Git Infra: copy the test command"
+      },
+      {
+        "command": "gitInfra.whereToTest",
+        "title": "Git Infra: where can I test it before releasing?"
+      },
+      {
+        "command": "gitInfra.decommission",
+        "title": "Git Infra: mark the repo as decommissioned",
+        "icon": "$(archive)"
+      },
+      {
+        "command": "gitInfra.showRepo",
+        "title": "Git Infra: details of the repo"
+      }
+    ],
+    "menus": {
+      "view/item/context": [
+        {
+          "command": "gitInfra.ask",
+          "when": "viewItem == repo",
+          "group": "inline@1"
+        },
+        {
+          "command": "gitInfra.decommission",
+          "when": "viewItem == repo",
+          "group": "inline@2"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "gitInfra.ask",
+          "when": "view == gitInfra.current",
+          "group": "navigation@1"
+        },
+        {
+          "command": "gitInfra.addEnv",
+          "when": "view == gitInfra.current",
+          "group": "navigation@3"
+        },
+        {
+          "command": "gitInfra.refresh",
+          "when": "view == gitInfra.current",
+          "group": "navigation@2"
+        },
+        {
+          "command": "gitInfra.scan",
+          "when": "view == gitInfra.all",
+          "group": "navigation@1"
+        },
+        {
+          "command": "gitInfra.openRegistry",
+          "when": "view == gitInfra.all",
+          "group": "navigation@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Git Infra",
+      "properties": {
+        "gitInfra.registryPath": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "Path of registry.yaml. Empty = <root>/git-infra/registry.yaml."
+        },
+        "gitInfra.root": {
+          "type": "string",
+          "scope": "machine",
+          "default": "",
+          "description": "Folder that contains the repos to scan. Empty = the one saved in the registry."
+        },
+        "gitInfra.statusBar": {
+          "type": "boolean",
+          "default": true,
+          "description": "Shows the infra status of the open repo in the status bar."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "esbuild src/extension.ts --bundle --outfile=out/extension.js --platform=node --format=cjs --target=node18 --external:vscode --minify",
+    "watch": "npm run build -- --sourcemap --watch",
+    "package": "npm run build && vsce package --no-dependencies",
+    "test": "npm run build && node --test \"test/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.9.0"
+  },
+  "dependencies": {
+    "yaml": "^2.9.0"
+  },
+  "overrides": {
+    "minimatch": "^11.0.13"
+  }
+}

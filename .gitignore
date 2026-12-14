@@ -1,0 +1,15 @@
+node_modules/
+dist/
+*.vsix
+.DS_Store
+
+# bundle written by esbuild on every build
+vscode-extension/out/
+
+# The registry describes your infrastructure: hosts, addresses, how to reach them.
+# It must never be committed here. The cache and the temporary files hold the same data.
+registry.yaml
+registry.yaml.tmp
+registry.yaml.lock
+*.cache.yaml
+*.cache.yaml.tmp

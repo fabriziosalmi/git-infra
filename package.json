@@ -1,0 +1,43 @@
+{
+  "name": "git-infra",
+  "version": "0.2.0",
+  "description": "A registry of where each repo can be tested before a release, and how its CI works: MCP server, CLI and local HTTP API.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "git-infra": "./dist/index.js"
+  },
+  "main": "./dist/core.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsc -p tsconfig.json --watch",
+    "start": "node dist/index.js",
+    "mcp": "node dist/index.js mcp",
+    "serve": "node dist/index.js serve",
+    "test": "npm run build && node --test \"test/*.test.mjs\""
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.30.0",
+    "yaml": "^2.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fabriziosalmi/git-infra.git"
+  },
+  "homepage": "https://github.com/fabriziosalmi/git-infra#readme",
+  "bugs": {
+    "url": "https://github.com/fabriziosalmi/git-infra/issues"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ]
+}
